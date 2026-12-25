@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven {
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content { includeGroup 'software.bernie.geckolib' }
+    }
+}
+
+neoForge {
+    version = '21.1.90'
+}
+
+dependencies {
+    compileOnly files('libs/LasPerrasDeAnto.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Original mod plus the companion classes and assets, in one jar.
+tasks.register('fullJar', Jar) {
+    archiveFileName = 'LasPerrasDeAnto-companions.jar'
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    from(zipTree('libs/LasPerrasDeAnto.jar')) { exclude 'META-INF/MANIFEST.MF' }
+    from sourceSets.main.output
+}
