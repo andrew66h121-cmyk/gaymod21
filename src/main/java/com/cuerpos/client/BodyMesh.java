@@ -17,7 +17,6 @@ import org.joml.Vector3f;
 
 /** Male and female player bodies, using the same muscle proportions as the original physique. */
 public final class BodyMesh {
-    private static final float LEVEL = 2.0F;
     private static final float MAX = 4.0F;
 
     private BodyMesh() {
@@ -29,7 +28,10 @@ public final class BodyMesh {
         boolean slim = player.getSkin().model() == PlayerSkin.Model.SLIM;
         ResourceLocation texture = look.nude() ? NudeSkin.of(player, look.sex()) : player.getSkin().texture();
         VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(texture));
-        float m = LEVEL / MAX;
+        float m = Mth.clamp(look.level(), 0.0F, MAX) / MAX;
+        if (look.pump()) {
+            m = Math.min(1.0F, m + 0.08F);
+        }
         float chest = Mth.lerp(m, female ? -0.1F : 0.0F, female ? 0.2F : 0.7F);
         float depth = Mth.lerp(m, 0.0F, female ? 0.15F : 0.45F);
         float waist = female ? Mth.lerp(m, -0.55F, -0.45F) : Mth.lerp(m, 0.0F, -0.4F);
@@ -58,15 +60,20 @@ public final class BodyMesh {
                 box(ps, vc, light, -3.6F, 1.1F + chestDrop, -4.3F - depth - chestOut, 3.2F, 3.2F, 2.4F, 20, 22, 3, 3, 2, 0);
                 box(ps, vc, light, 0.4F, 1.1F + chestDrop, -4.3F - depth - chestOut, 3.2F, 3.2F, 2.4F, 23, 22, 3, 3, 2, 0);
             } else {
-                box(ps, vc, light, -3.8F - chest, 0.6F + chestDrop, -3.4F - depth - chestOut, 7.6F + chest * 2.0F, 3.4F, 1.6F, 20, 21, 8, 3, 2, 0);
+                box(ps, vc, light, -3.7F - chest, 0.5F + chestDrop, -3.5F - depth - chestOut, 3.4F + chest, 3.2F, 1.7F, 20, 21, 4, 3, 2, 0);
+                box(ps, vc, light, 0.3F, 0.5F + chestDrop, -3.5F - depth - chestOut, 3.4F + chest, 3.2F, 1.7F, 24, 21, 4, 3, 2, 0);
+                box(ps, vc, light, -2.2F, 4.4F, -2.35F - depth * 0.4F, 4.4F, 1.3F, 0.45F, 22, 26, 4, 1, 1, 0);
+                box(ps, vc, light, -2.0F, 6.0F, -2.3F, 4.0F, 1.2F, 0.4F, 22, 27, 4, 1, 1, 0);
+                box(ps, vc, light, -1.8F, 7.5F, -2.25F, 3.6F, 1.2F, 0.35F, 22, 28, 4, 1, 1, 0);
             }
+            box(ps, vc, light, -1.6F, -0.4F, -1.6F, 3.2F, 1.2F, 3.2F, 20, 16, 3, 1, 3, 0);
             float buttDrop = bounceButt * 0.55F;
             float buttOut = bounceButt * 0.4F;
             float buttW = female ? 4.2F : 3.6F;
             box(ps, vc, light, -buttW, 8.2F + buttDrop, 2.0F + buttOut, buttW - 0.15F, 3.4F, 2.2F + (female ? 0.4F : 0.0F), 28, 26, 4, 3, 2, 0);
             box(ps, vc, light, 0.15F, 8.2F + buttDrop, 2.0F + buttOut, buttW - 0.15F, 3.4F, 2.2F + (female ? 0.4F : 0.0F), 32, 26, 4, 3, 2, 0);
             if (look.nude()) {
-                genitals(ps, vc, light, player, female, bounceButt);
+                genitals(ps, buffers, light, player, female, bounceButt);
             }
         });
 
@@ -80,22 +87,36 @@ public final class BodyMesh {
         }
     }
 
-    private static void genitals(PoseStack ps, VertexConsumer vc, int light, AbstractClientPlayer player, boolean female, float bounce) {
+    private static void genitals(PoseStack ps, MultiBufferSource buffers, int light, AbstractClientPlayer player, boolean female, float bounce) {
         BodyClient.Look look = BodyClient.look(player);
         float sway = bounce * 0.25F;
+        VertexConsumer skin = buffers.getBuffer(RenderType.entityTranslucent(NudeSkin.detail(player)));
         if (female) {
-            box(ps, vc, light, -1.1F, 10.4F + sway, -2.7F, 2.2F, 1.6F, 1.1F, 56, 20, 2, 2, 1, 0);
-            box(ps, vc, light, -0.35F, 10.6F + sway, -3.0F, 0.7F, 1.2F, 0.4F, 56, 16, 1, 1, 1, 0);
+            box(ps, skin, light, -1.3F, 10.2F + sway, -2.55F, 2.6F, 2.0F, 1.0F, 0, 16, 3, 2, 1, 0);
+            box(ps, skin, light, -1.55F, 10.35F + sway, -2.85F, 0.7F, 1.7F, 0.7F, 4, 16, 1, 2, 1, 0);
+            box(ps, skin, light, 0.85F, 10.35F + sway, -2.85F, 0.7F, 1.7F, 0.7F, 6, 16, 1, 2, 1, 0);
+            box(ps, skin, light, -0.85F, 10.45F + sway, -3.05F, 0.45F, 1.5F, 0.45F, 8, 16, 1, 2, 1, 0);
+            box(ps, skin, light, 0.4F, 10.45F + sway, -3.05F, 0.45F, 1.5F, 0.45F, 10, 16, 1, 2, 1, 0);
+            box(ps, skin, light, -0.28F, 10.35F + sway, -3.2F, 0.56F, 0.7F, 0.4F, 12, 16, 1, 1, 1, 0);
+            box(ps, skin, light, -0.22F, 11.15F + sway, -3.15F, 0.44F, 0.7F, 0.35F, 14, 16, 1, 1, 1, 0);
         } else {
             float scale = look.size() >= BodyState.SIZE_MIN ? (look.size() - 1) / 4.0F : NudeSkin.penisScale(player);
-            // Player is 32 pixels tall. Even size 5 stays under half a block.
-            float length = 1.8F + scale * 2.4F;
-            float thick = 1.0F + scale * 0.7F;
+            // Size 5 stays under half a block (8 pixels). The player is 32 pixels tall.
+            float length = 2.4F + scale * 4.2F;
+            float thick = 1.15F + scale * 0.85F;
+            float drop = 0.35F + scale * 0.45F;
             float x = -thick / 2.0F;
-            box(ps, vc, light, x, 10.3F + sway, -2.0F - length, thick, thick, length, 56, 20, 2, 3, 2, 0);
-            box(ps, vc, light, x - 0.15F, 10.15F + sway, -2.35F - length, thick + 0.3F, thick + 0.3F, 0.7F, 56, 16, 2, 2, 1, 0);
-            box(ps, vc, light, -1.5F, 11.3F + sway, -2.6F, 1.3F, 1.3F, 1.2F, 56, 22, 1, 1, 1, 0);
-            box(ps, vc, light, 0.2F, 11.3F + sway, -2.6F, 1.3F, 1.3F, 1.2F, 58, 22, 1, 1, 1, 0);
+            float y = 10.15F + sway;
+            box(ps, skin, light, x - 0.15F, y - 0.1F, -2.15F, thick + 0.3F, thick + 0.25F, 0.7F, 0, 0, 2, 2, 1, 0);
+            box(ps, skin, light, x, y + drop * 0.25F, -2.0F - length * 0.55F, thick, thick * 0.92F, length * 0.55F, 4, 0, 2, 3, 2, 0);
+            box(ps, skin, light, x + 0.08F, y + drop * 0.7F, -2.0F - length, thick - 0.16F, thick * 0.86F, length * 0.5F, 8, 0, 2, 3, 2, 0);
+            box(ps, skin, light, x - 0.22F, y + drop * 0.62F, -2.15F - length, thick + 0.44F, thick + 0.2F, 0.45F, 12, 0, 3, 3, 1, 0);
+            box(ps, skin, light, x - 0.08F, y + drop * 0.7F, -2.55F - length, thick + 0.16F, thick + 0.05F, 0.7F, 16, 0, 2, 2, 1, 0);
+            box(ps, skin, light, x + 0.12F, y + drop * 0.85F, -2.85F - length, thick - 0.24F, thick - 0.2F, 0.4F, 20, 0, 2, 2, 1, 0);
+            box(ps, skin, light, -0.12F, y + thick * 0.7F + drop * 0.4F, -2.1F - length * 0.7F, 0.24F, 0.22F, length * 0.45F, 24, 0, 1, 1, 2, 0);
+            box(ps, skin, light, -1.7F, 11.15F + sway, -2.7F, 1.45F, 1.55F, 1.35F, 0, 8, 2, 2, 2, 0);
+            box(ps, skin, light, 0.25F, 11.2F + sway, -2.65F, 1.4F, 1.5F, 1.3F, 4, 8, 2, 2, 2, 0);
+            box(ps, skin, light, -0.55F, 11.55F + sway, -2.45F, 1.1F, 0.7F, 0.9F, 8, 8, 1, 1, 1, 0);
         }
     }
 

@@ -4,11 +4,11 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="cuerpos"
-version="1.0.0"
+version="1.2.0"
 displayName="Cuerpos"
 authors="Anto"
 description='''
-Cuerpos de jugador, hombre y mujer, con músculos, rebote y nude.
+Cuerpos de jugador, hombre y mujer, con músculos, rebote, nude y gym.
 '''
 
 [[dependencies.cuerpos]]

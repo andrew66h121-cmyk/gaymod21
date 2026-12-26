@@ -8,6 +8,7 @@ public final class CuerposMod {
     public static final String MODID = "cuerpos";
 
     public CuerposMod(IEventBus bus) {
+        ModContent.register(bus);
         bus.addListener(BodyNet::register);
     }
 }

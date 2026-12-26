@@ -50,6 +50,11 @@ public class BodyScreen extends Screen {
         super.render(g, mouseX, mouseY, pt);
         g.drawCenteredString(font, title, width / 2, height / 2 - 100, 0xFFFFFF);
         g.drawCenteredString(font, Component.translatable("gui.cuerpos.hint"), width / 2, height / 2 + 96, 0xA0A0A0);
+        if (minecraft != null && minecraft.player != null && BodyClient.localSex() != BodyState.UNSET) {
+            BodyClient.Look look = BodyClient.look(minecraft.player);
+            int stage = (int) (look.level() + 1.0E-4F);
+            g.drawCenteredString(font, Component.translatable("gym.cuerpos.stage." + stage), width / 2, height / 2 - 112, 0xFFD27A);
+        }
         if (minecraft != null && minecraft.player != null) {
             InventoryScreen.renderEntityInInventoryFollowsMouse(g, width / 2 - 40, height / 2 - 90, width / 2 + 40, height / 2 + 60, 60, 0.0625F, mouseX, mouseY, minecraft.player);
         }
