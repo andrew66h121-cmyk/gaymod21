@@ -98,42 +98,58 @@ public final class NudeSkin {
         strip(px, tone, 32, 48, 4, 12, 48, 48);
         strip(px, tone, 0, 16, 4, 12, 0, 32);
         strip(px, tone, 16, 48, 4, 12, 0, 48);
+        shadeBody(px, tone, sex);
         if (sex == BodyState.FEMALE) {
-            int blush = mix(tone, 0xFF965046, 0.35F);
+            int blush = mix(tone, 0xFF965046, 0.42F);
+            int under = shade(tone, 0.78F);
+            dot(px, 21, 23, shade(tone, 1.06F));
+            dot(px, 26, 23, shade(tone, 1.06F));
             dot(px, 22, 24, blush);
             dot(px, 25, 24, blush);
-            dot(px, 23, 30, mix(tone, 0xFF78323C, 0.35F));
-            dot(px, 24, 30, mix(tone, 0xFF78323C, 0.35F));
+            dot(px, 21, 25, under);
+            dot(px, 22, 25, under);
+            dot(px, 25, 25, under);
+            dot(px, 26, 25, under);
+            dot(px, 23, 28, shade(tone, 0.86F));
+            dot(px, 24, 28, shade(tone, 0.86F));
+            dot(px, 23, 30, mix(tone, 0xFF78323C, 0.4F));
+            dot(px, 24, 30, mix(tone, 0xFF78323C, 0.4F));
         } else {
-            dot(px, 22, 24, shade(tone, 0.88F));
-            dot(px, 25, 24, shade(tone, 0.88F));
-            int line = shade(tone, 0.78F);
+            dot(px, 22, 23, shade(tone, 0.9F));
+            dot(px, 25, 23, shade(tone, 0.9F));
+            int line = shade(tone, 0.68F);
             for (int y = 22; y <= 27; y++) {
                 dot(px, 23, y, line);
+                dot(px, 24, y, shade(tone, 0.92F));
             }
-            dot(px, 21, 26, line);
-            dot(px, 22, 26, line);
-            dot(px, 25, 26, line);
-            dot(px, 26, 26, line);
-            dot(px, 21, 28, line);
-            dot(px, 22, 28, line);
-            dot(px, 25, 28, line);
-            dot(px, 26, 28, line);
-            dot(px, 23, 27, shade(tone, 0.7F));
-            int hair = shade(tone, 0.45F);
+            dot(px, 21, 25, line);
+            dot(px, 22, 25, line);
+            dot(px, 25, 25, line);
+            dot(px, 26, 25, line);
+            dot(px, 21, 27, line);
+            dot(px, 22, 27, line);
+            dot(px, 25, 27, line);
+            dot(px, 26, 27, line);
+            dot(px, 23, 28, shade(tone, 0.68F));
+            dot(px, 24, 28, shade(tone, 0.68F));
+            int hair = shade(tone, 0.42F);
             for (int x = 21; x <= 26; x++) {
                 dot(px, x, 29, hair);
             }
             dot(px, 22, 30, hair);
             dot(px, 25, 30, hair);
-            dot(px, 23, 30, shade(tone, 0.9F));
-            dot(px, 24, 30, shade(tone, 0.9F));
+            dot(px, 23, 30, shade(tone, 0.88F));
+            dot(px, 24, 30, shade(tone, 0.88F));
         }
         // Back shading so the spine and shoulder blades read on the nude body.
-        int back = shade(tone, 0.9F);
+        int back = shade(tone, 0.88F);
         for (int y = 21; y <= 30; y++) {
             dot(px, 35, y, back);
+            dot(px, 34, y, shade(tone, 0.94F));
+            dot(px, 36, y, shade(tone, 0.94F));
         }
+        dot(px, 33, 22, shade(tone, 1.04F));
+        dot(px, 37, 22, shade(tone, 1.04F));
         dot(px, 33, 23, back);
         dot(px, 37, 23, back);
         // Unused corner of a 64x64 skin. Genitals use the face tone, a bit darker.
@@ -143,6 +159,42 @@ public final class NudeSkin {
             for (int x = 56; x < 64; x++) {
                 px[y * 64 + x] = y < 20 ? tip : genital;
             }
+        }
+    }
+
+    private static void shadeBody(int[] px, int tone, int sex) {
+        int light = shade(tone, 1.1F);
+        int mid = shade(tone, 0.94F);
+        int dark = shade(tone, 0.8F);
+        for (int y = 20; y <= 31; y++) {
+            dot(px, 20, y, dark);
+            dot(px, 27, y, dark);
+            if (y <= 22) {
+                dot(px, 21, y, light);
+                dot(px, 26, y, light);
+            }
+        }
+        for (int x = 21; x <= 26; x++) {
+            dot(px, x, 20, light);
+            dot(px, x, 31, mid);
+        }
+        if (sex == BodyState.FEMALE) {
+            for (int x = 22; x <= 25; x++) {
+                dot(px, x, 26, mid);
+                dot(px, x, 27, shade(tone, 0.9F));
+            }
+        } else {
+            dot(px, 21, 22, light);
+            dot(px, 26, 22, light);
+            dot(px, 22, 22, shade(tone, 1.03F));
+            dot(px, 25, 22, shade(tone, 1.03F));
+        }
+        // Arms and legs get a light ridge so the muscle reads at a distance.
+        for (int y = 21; y <= 30; y++) {
+            dot(px, 45, y, y < 26 ? light : mid);
+            dot(px, 37, y, y < 26 ? light : mid);
+            dot(px, 5, y, y < 26 ? light : mid);
+            dot(px, 21, y + 32, y < 26 ? light : mid);
         }
     }
 
