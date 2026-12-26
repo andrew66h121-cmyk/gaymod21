@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="cuerpos"
+version="1.0.0"
+displayName="Cuerpos"
+authors="Anto"
+description='''
+Cuerpos de jugador, hombre y mujer, con músculos, rebote y nude.
+'''
+
+[[dependencies.cuerpos]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cuerpos]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"

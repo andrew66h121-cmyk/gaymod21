@@ -1,31 +1,20 @@
-# Las Perras de Anto: compañeros
+# Cuerpos
 
-Agrega cinco compañeros adultos al mod original (NeoForge 21.1, Minecraft 1.21.1, GeckoLib 4.7.2 o superior).
+Mod de NeoForge 21.1 para Minecraft 1.21.1. Cambia el cuerpo del jugador a hombre o mujer, con la forma de músculos del mod de Las Perras de Anto, rebote y nude.
 
 ## Compilar
 
-GitHub compila en cada push. El .jar está en **Actions**, dentro de la última ejecución, en **Artifacts**.
+    ./gradlew build
 
-En tu PC, con Java 21:
+El jar sale en `build/libs/Cuerpos-1.0.0.jar`.
 
-    ./gradlew fullJar
+## Uso
 
-Sale `build/libs/LasPerrasDeAnto-companions.jar`. Ya incluye el mod original, así que reemplaza al .jar anterior: no pongas los dos en `mods`.
+Al entrar al mundo se abre el menú de cuerpo. También se abre con **B**.
 
-## Cómo está armado
+- **Hombre**: pecho, pectorales, cintura y brazos con músculo.
+- **Mujer**: busto, cintura más estrecha y cadera.
+- **Nude**: quita la ropa y deja el cuerpo desnudo, con pene o vagina.
+- El pene tiene un tamaño fijo para cada jugador. Su color sale del tono de la cara, un poco más oscuro.
 
-- `libs/LasPerrasDeAnto.jar`: el mod original compilado. El código nuevo usa sus cuerpos (`Physique`).
-- `src/main/java/com/marvelmod/companion`: personajes, relación, menú y red.
-- `CompanionKind.java`: los cinco personajes, sus regalos favoritos y su ventaja.
-- `Bond.java`: puntos y niveles de la relación.
-- `assets/anto_companions`: ropa (texturas 64x64) y textos.
-
-## Relación
-
-| Nivel | Se abre |
-|---|---|
-| 1 | Platicar, seguir, sentarse |
-| 2 | Cambiar ropa |
-| 3 | Abrazar |
-| 5 | Ventaja (solo una activa a la vez) |
-| 8 | Pasar la noche, con una cama cerca |
+El rebote sigue el paso, el salto y la caída: pectorales y glúteos en el hombre, senos y glúteos en la mujer.

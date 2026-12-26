@@ -18,9 +18,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew fullJar
+      - run: ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
-          name: LasPerrasDeAnto-companions
-          path: build/libs/LasPerrasDeAnto-companions.jar
+          name: Cuerpos
+          path: build/libs/Cuerpos-*.jar
           if-no-files-found: error

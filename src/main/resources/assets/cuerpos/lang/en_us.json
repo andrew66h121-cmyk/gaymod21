@@ -1,0 +1,10 @@
+{
+  "key.cuerpos.body": "Body",
+  "key.categories.cuerpos": "Bodies",
+  "gui.cuerpos.title": "Choose your body",
+  "gui.cuerpos.hint": "Press B to open this menu again.",
+  "gui.cuerpos.male": "Man",
+  "gui.cuerpos.female": "Woman",
+  "gui.cuerpos.nude_off": "Nude: off",
+  "gui.cuerpos.nude_on": "Nude: on"
+}
