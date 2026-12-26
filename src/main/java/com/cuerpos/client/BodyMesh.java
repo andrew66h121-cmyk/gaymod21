@@ -33,49 +33,38 @@ public final class BodyMesh {
         if (look.pump()) {
             m = Math.min(1.0F, m + 0.08F);
         }
-        // Sketch silhouettes stay readable at Normal. Muscle only adds a little on top.
-        float chest = Mth.lerp(m, female ? -0.35F : 0.35F, female ? 0.05F : 0.85F);
-        float depth = Mth.lerp(m, female ? 0.05F : 0.2F, female ? 0.2F : 0.55F);
-        float waist = female ? Mth.lerp(m, -1.15F, -0.85F) : Mth.lerp(m, -0.15F, -0.45F);
-        float hips = female ? Mth.lerp(m, 0.85F, 1.05F) : Mth.lerp(m, 0.05F, 0.2F);
-        float upper = Mth.lerp(m, female ? 0.0F : 0.12F, female ? 0.22F : 0.48F);
-        float fore = Mth.lerp(m, 0.0F, female ? 0.08F : 0.16F);
-        float thigh = female ? Mth.lerp(m, 0.22F, 0.38F) : Mth.lerp(m, 0.04F, 0.28F);
-        float hip = thigh * (female ? 0.85F : 0.55F) + (female ? 0.35F : 0.22F);
-        float shoulder = chest + upper * 0.6F + (female ? -0.15F : 0.35F);
-        float bounceChest = Bounce.chest(player, pt) * (female ? 1.15F : 0.55F);
-        float bounceButt = Bounce.butt(player, pt) * (female ? 1.0F : 0.7F);
+        // Sketch bodies replace the old physique. Muscle only thickens the same silhouette.
+        float chest = Mth.lerp(m, female ? 0.0F : 0.15F, female ? 0.25F : 0.55F);
+        float depth = Mth.lerp(m, 0.0F, female ? 0.2F : 0.35F);
+        float waist = female ? Mth.lerp(m, 0.0F, 0.2F) : Mth.lerp(m, 0.0F, 0.25F);
+        float hips = female ? Mth.lerp(m, 0.0F, 0.3F) : Mth.lerp(m, 0.0F, 0.2F);
+        float upper = Mth.lerp(m, female ? 0.0F : 0.08F, female ? 0.16F : 0.36F);
+        float fore = Mth.lerp(m, 0.0F, female ? 0.06F : 0.12F);
+        float thigh = female ? Mth.lerp(m, 0.12F, 0.28F) : Mth.lerp(m, 0.02F, 0.2F);
+        float hip = thigh * (female ? 0.7F : 0.45F) + (female ? 0.55F : 0.28F);
+        float shoulder = female ? 0.85F + upper * 0.4F : 0.45F + chest * 0.35F + upper * 0.4F;
+        float bounceChest = Bounce.chest(player, pt) * (female ? 1.15F : 0.35F);
+        float bounceButt = Bounce.butt(player, pt) * (female ? 1.0F : 0.55F);
         int arm = slim ? 3 : 4;
 
         part(ps, model.body, () -> {
+            float chestDrop = bounceChest * 0.55F;
+            float chestOut = bounceChest * 0.4F;
+            float buttDrop = bounceButt * 0.45F;
+            float buttOut = bounceButt * 0.35F;
             if (female) {
                 // Front sketch: chest, narrower waist, wider hips. Side sketch: bust forward, seat back.
-                box(ps, body, light, -3.7F - chest, 0.0F, -2.15F - depth, 7.4F + chest * 2.0F, 4.3F, 4.2F + depth, 16, 16, 8, 5, 4, 0);
-                box(ps, body, light, -3.15F - waist * 0.15F, 4.3F, -1.55F, 6.3F + waist * 0.3F, 3.5F, 3.15F, 16, 16, 8, 5, 4, 5);
-                box(ps, body, light, -4.0F - hips, 7.8F, -2.35F - hips * 0.25F, 8.0F + hips * 2.0F, 4.2F, 4.7F + hips * 0.45F, 16, 16, 8, 2, 4, 10);
+                box(ps, body, light, -3.7F - chest, 0.0F, -2.05F - depth, 7.4F + chest * 2.0F, 4.0F, 4.05F + depth, 16, 16, 8, 4, 4, 0);
+                box(ps, body, light, -2.45F - waist, 4.0F, -1.35F, 4.9F + waist * 2.0F, 3.5F, 2.75F, 16, 16, 8, 4, 4, 4);
+                box(ps, body, light, -4.55F - hips, 7.5F, -2.15F, 9.1F + hips * 2.0F, 4.5F, 4.35F, 16, 16, 8, 4, 4, 8);
+                box(ps, body, light, -3.35F, 0.7F + chestDrop, -5.55F - depth - chestOut, 3.05F, 2.85F, 3.55F + depth, 20, 22, 3, 3, 3, 0);
+                box(ps, body, light, 0.3F, 0.7F + chestDrop, -5.55F - depth - chestOut, 3.05F, 2.85F, 3.55F + depth, 23, 22, 3, 3, 3, 0);
+                box(ps, body, light, -4.15F - hips, 8.05F + buttDrop, 2.05F + buttOut, 8.3F + hips * 2.0F, 3.35F, 2.85F, 28, 26, 8, 3, 3, 0);
             } else {
-                box(ps, body, light, -4.15F - chest, 0.0F, -2.2F - depth, 8.3F + chest * 2.0F, 5.6F, 4.35F + depth, 16, 16, 8, 6, 4, 0);
-                box(ps, body, light, -3.85F - waist, 5.6F, -2.0F, 7.7F + waist * 2.0F, 6.4F, 4.05F, 16, 16, 8, 6, 4, 6);
+                // Front and side sketches: one straight torso, flat chest, small seat.
+                box(ps, body, light, -4.1F - chest, 0.0F, -2.0F - depth * 0.35F, 8.2F + chest * 2.0F, 12.0F, 4.0F + depth * 0.35F, 16, 16, 8, 12, 4, 0);
+                box(ps, body, light, -3.35F - hips, 8.35F + buttDrop, 1.9F + buttOut, 6.7F + hips * 2.0F, 2.9F, 1.35F, 28, 26, 6, 3, 2, 0);
             }
-            float chestDrop = bounceChest * 0.7F;
-            float chestOut = bounceChest * 0.45F;
-            if (female) {
-                box(ps, body, light, -3.55F, 0.85F + chestDrop, -5.15F - depth - chestOut, 3.15F, 3.15F, 3.15F, 20, 22, 3, 3, 2, 0);
-                box(ps, body, light, 0.4F, 0.85F + chestDrop, -5.15F - depth - chestOut, 3.15F, 3.15F, 3.15F, 23, 22, 3, 3, 2, 0);
-            } else {
-                box(ps, body, light, -3.85F - chest, 0.45F + chestDrop, -3.15F - depth - chestOut, 3.5F + chest, 2.7F, 1.15F, 20, 21, 4, 3, 2, 0);
-                box(ps, body, light, 0.35F, 0.45F + chestDrop, -3.15F - depth - chestOut, 3.5F + chest, 2.7F, 1.15F, 24, 21, 4, 3, 2, 0);
-                box(ps, body, light, -2.15F, 4.3F, -2.45F - depth * 0.35F, 4.3F, 1.15F, 0.4F, 22, 26, 4, 1, 1, 0);
-                box(ps, body, light, -1.95F, 5.9F, -2.35F, 3.9F, 1.1F, 0.35F, 22, 27, 4, 1, 1, 0);
-                box(ps, body, light, -1.75F, 7.4F, -2.28F, 3.5F, 1.1F, 0.32F, 22, 28, 4, 1, 1, 0);
-            }
-            box(ps, body, light, -1.6F, -0.4F, -1.6F, 3.2F, 1.2F, 3.2F, 20, 16, 3, 1, 3, 0);
-            float buttDrop = bounceButt * 0.55F;
-            float buttOut = bounceButt * 0.4F;
-            float buttW = female ? 4.55F : 3.45F;
-            float buttD = female ? 3.15F : 1.85F;
-            box(ps, body, light, -buttW, 8.0F + buttDrop, 2.05F + buttOut, buttW - 0.12F, 3.6F, buttD, 28, 26, 4, 3, 2, 0);
-            box(ps, body, light, 0.12F, 8.0F + buttDrop, 2.05F + buttOut, buttW - 0.12F, 3.6F, buttD, 32, 26, 4, 3, 2, 0);
             if (look.nude()) {
                 // A second texture ends the body buffer. Limbs have to start it again.
                 genitals(ps, buffers, light, player, female, bounceButt);
@@ -135,11 +124,14 @@ public final class BodyMesh {
         if (player.isModelPartShown(PlayerModelPart.JACKET)) {
             part(ps, model.body, () -> {
                 if (female) {
-                    box(ps, vc, light, -3.95F - chest, -0.2F, -2.4F - depth, 7.9F + chest * 2.0F, 4.5F, 4.7F + depth, 16, 32, 8, 5, 4, 0);
-                    box(ps, vc, light, -3.4F, 4.2F, -1.8F, 6.8F, 3.6F, 3.6F, 16, 37, 8, 4, 4, 0);
-                    box(ps, vc, light, -4.3F - hips, 7.7F, -2.6F - hips * 0.25F, 8.6F + hips * 2.0F, 4.6F, 5.2F + hips * 0.45F, 16, 41, 8, 3, 4, 0);
+                    box(ps, vc, light, -3.95F - chest, -0.2F, -2.3F - depth, 7.9F + chest * 2.0F, 4.4F, 4.55F + depth, 16, 32, 8, 4, 4, 0);
+                    box(ps, vc, light, -3.55F, 0.5F, -5.85F - depth, 7.1F, 3.25F, 3.7F + depth, 16, 36, 8, 3, 4, 0);
+                    box(ps, vc, light, -2.7F - waist, 3.85F, -1.6F, 5.4F + waist * 2.0F, 3.8F, 3.25F, 16, 39, 8, 4, 4, 0);
+                    box(ps, vc, light, -4.85F - hips, 7.35F, -2.4F, 9.7F + hips * 2.0F, 4.9F, 4.85F, 16, 43, 8, 4, 4, 0);
+                    box(ps, vc, light, -4.4F - hips, 7.9F, 1.9F, 8.8F + hips * 2.0F, 3.7F, 3.2F, 16, 47, 8, 3, 3, 0);
                 } else {
-                    box(ps, vc, light, -4.4F - chest, -0.25F, -2.45F - depth, 8.8F + chest * 2.0F, 12.4F, 4.7F + depth, 16, 32, 8, 12, 4, 0);
+                    box(ps, vc, light, -4.35F - chest, -0.25F, -2.25F - depth * 0.35F, 8.7F + chest * 2.0F, 12.5F, 4.5F + depth * 0.35F, 16, 32, 8, 12, 4, 0);
+                    box(ps, vc, light, -3.6F - hips, 8.15F, 1.75F, 7.2F + hips * 2.0F, 3.3F, 1.7F, 16, 44, 8, 3, 2, 0);
                 }
             });
         }
