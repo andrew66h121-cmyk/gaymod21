@@ -18,7 +18,7 @@ public final class BodyNet {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("1");
+        PayloadRegistrar registrar = event.registrar("2");
         registrar.playToClient(Open.TYPE, Open.CODEC, (p, ctx) -> ctx.enqueueWork(BodyClient::open));
         registrar.playToClient(Sync.TYPE, Sync.CODEC, (p, ctx) -> ctx.enqueueWork(() -> BodyClient.sync(p)));
         registrar.playToServer(Choose.TYPE, Choose.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
@@ -45,12 +45,13 @@ public final class BodyNet {
         }
     }
 
-    public record Sync(UUID player, int sex, boolean nude) implements CustomPacketPayload {
+    public record Sync(UUID player, int sex, boolean nude, int size) implements CustomPacketPayload {
         public static final Type<Sync> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(CuerposMod.MODID, "sync"));
         public static final StreamCodec<ByteBuf, Sync> CODEC = StreamCodec.composite(
             UUIDUtil.STREAM_CODEC, Sync::player,
             ByteBufCodecs.VAR_INT, Sync::sex,
             ByteBufCodecs.BOOL, Sync::nude,
+            ByteBufCodecs.VAR_INT, Sync::size,
             Sync::new
         );
 
@@ -81,6 +82,6 @@ public final class BodyNet {
     }
 
     public static void send(ServerPlayer to, ServerPlayer about) {
-        PacketDistributor.sendToPlayer(to, new Sync(about.getUUID(), BodyState.sex(about), BodyState.nude(about)));
+        PacketDistributor.sendToPlayer(to, new Sync(about.getUUID(), BodyState.sex(about), BodyState.nude(about), BodyState.size(about)));
     }
 }

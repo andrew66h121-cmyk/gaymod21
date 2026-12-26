@@ -6,5 +6,8 @@
   "gui.cuerpos.male": "Hombre",
   "gui.cuerpos.female": "Mujer",
   "gui.cuerpos.nude_off": "Nude: no",
-  "gui.cuerpos.nude_on": "Nude: sí"
+  "gui.cuerpos.nude_on": "Nude: sí",
+  "command.cuerpos.pene.random": "Tu tamaño sigue en aleatorio. Usa /pene 1 a /pene 5. El 5 sigue siendo proporcional, menos de medio bloque.",
+  "command.cuerpos.pene.current": "Tu tamaño de pene es %s de 5.",
+  "command.cuerpos.pene.set": "Tamaño de pene: %s de 5. Se ve con Nude, en el cuerpo de hombre."
 }
