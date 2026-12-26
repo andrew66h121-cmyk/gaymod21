@@ -7,13 +7,27 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
     version = '21.1.90'
+    // Without this, runClient finds mods.toml in resources but never loads the mod classes.
+    mods {
+        cuerpos {
+            sourceSet sourceSets.main
+        }
+    }
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
-version = '1.2.0'
+version = '1.2.1'
 
 base {
     archivesName = 'Cuerpos'

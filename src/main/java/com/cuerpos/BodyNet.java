@@ -22,9 +22,9 @@ public final class BodyNet {
 
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("3");
-        registrar.playToClient(Open.TYPE, Open.CODEC, (p, ctx) -> ctx.enqueueWork(BodyClient::open));
-        registrar.playToClient(Sync.TYPE, Sync.CODEC, (p, ctx) -> ctx.enqueueWork(() -> BodyClient.sync(p)));
-        registrar.playToClient(GymCheck.TYPE, GymCheck.CODEC, (p, ctx) -> ctx.enqueueWork(() -> BodyClient.gym(p)));
+        registrar.playToClient(Open.TYPE, Open.CODEC, (p, ctx) -> ctx.enqueueWork(BodyNet::openScreen));
+        registrar.playToClient(Sync.TYPE, Sync.CODEC, (p, ctx) -> ctx.enqueueWork(() -> syncClient(p)));
+        registrar.playToClient(GymCheck.TYPE, GymCheck.CODEC, (p, ctx) -> ctx.enqueueWork(() -> gymClient(p)));
         registrar.playToServer(Choose.TYPE, Choose.CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer player) {
                 BodyState.setSex(player, p.sex());
@@ -117,6 +117,19 @@ public final class BodyNet {
         public Type<GymPress> type() {
             return TYPE;
         }
+    }
+
+    // Keep client classes out of register(): a dedicated server loads this class and never draws the body.
+    private static void openScreen() {
+        BodyClient.open();
+    }
+
+    private static void syncClient(Sync packet) {
+        BodyClient.sync(packet);
+    }
+
+    private static void gymClient(GymCheck packet) {
+        BodyClient.gym(packet);
     }
 
     public static void send(ServerPlayer to, ServerPlayer about) {

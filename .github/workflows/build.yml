@@ -22,5 +22,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Cuerpos
-          path: build/libs/Cuerpos-1.2.0.jar
+          path: build/libs/Cuerpos-1.2.1.jar
           if-no-files-found: error

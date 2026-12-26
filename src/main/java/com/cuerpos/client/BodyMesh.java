@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -27,7 +28,7 @@ public final class BodyMesh {
         boolean female = look.sex() == BodyState.FEMALE;
         boolean slim = player.getSkin().model() == PlayerSkin.Model.SLIM;
         ResourceLocation texture = look.nude() ? NudeSkin.of(player, look.sex()) : player.getSkin().texture();
-        VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(texture));
+        VertexConsumer body = buffers.getBuffer(RenderType.entityTranslucent(texture));
         float m = Mth.clamp(look.level(), 0.0F, MAX) / MAX;
         if (look.pump()) {
             m = Math.min(1.0F, m + 0.08F);
@@ -47,36 +48,39 @@ public final class BodyMesh {
 
         part(ps, model.body, () -> {
             if (female) {
-                box(ps, vc, light, -4.0F - chest, 0.0F, -2.0F - depth, 8.0F + chest * 2.0F, 5.0F, 4.0F + depth, 16, 16, 8, 5, 4, 0);
-                box(ps, vc, light, -4.0F - chest, 5.0F, -2.0F, 8.0F + chest * 2.0F, 5.0F, 4.0F, 16, 16, 8, 5, 4, 5);
-                box(ps, vc, light, -4.0F - hips, 10.0F, -2.0F - hips, 8.0F + hips * 2.0F, 2.0F, 4.0F + hips, 16, 16, 8, 2, 4, 10);
+                box(ps, body, light, -4.0F - chest, 0.0F, -2.0F - depth, 8.0F + chest * 2.0F, 5.0F, 4.0F + depth, 16, 16, 8, 5, 4, 0);
+                box(ps, body, light, -4.0F - chest, 5.0F, -2.0F, 8.0F + chest * 2.0F, 5.0F, 4.0F, 16, 16, 8, 5, 4, 5);
+                box(ps, body, light, -4.0F - hips, 10.0F, -2.0F - hips, 8.0F + hips * 2.0F, 2.0F, 4.0F + hips, 16, 16, 8, 2, 4, 10);
             } else {
-                box(ps, vc, light, -4.0F - chest, 0.0F, -2.0F - depth, 8.0F + chest * 2.0F, 6.0F, 4.0F + depth, 16, 16, 8, 6, 4, 0);
-                box(ps, vc, light, -4.0F - waist, 6.0F, -2.0F, 8.0F + waist * 2.0F, 6.0F, 4.0F, 16, 16, 8, 6, 4, 6);
+                box(ps, body, light, -4.0F - chest, 0.0F, -2.0F - depth, 8.0F + chest * 2.0F, 6.0F, 4.0F + depth, 16, 16, 8, 6, 4, 0);
+                box(ps, body, light, -4.0F - waist, 6.0F, -2.0F, 8.0F + waist * 2.0F, 6.0F, 4.0F, 16, 16, 8, 6, 4, 6);
             }
             float chestDrop = bounceChest * 0.7F;
             float chestOut = bounceChest * 0.45F;
             if (female) {
-                box(ps, vc, light, -3.6F, 1.1F + chestDrop, -4.3F - depth - chestOut, 3.2F, 3.2F, 2.4F, 20, 22, 3, 3, 2, 0);
-                box(ps, vc, light, 0.4F, 1.1F + chestDrop, -4.3F - depth - chestOut, 3.2F, 3.2F, 2.4F, 23, 22, 3, 3, 2, 0);
+                box(ps, body, light, -3.6F, 1.1F + chestDrop, -4.3F - depth - chestOut, 3.2F, 3.2F, 2.4F, 20, 22, 3, 3, 2, 0);
+                box(ps, body, light, 0.4F, 1.1F + chestDrop, -4.3F - depth - chestOut, 3.2F, 3.2F, 2.4F, 23, 22, 3, 3, 2, 0);
             } else {
-                box(ps, vc, light, -3.7F - chest, 0.5F + chestDrop, -3.5F - depth - chestOut, 3.4F + chest, 3.2F, 1.7F, 20, 21, 4, 3, 2, 0);
-                box(ps, vc, light, 0.3F, 0.5F + chestDrop, -3.5F - depth - chestOut, 3.4F + chest, 3.2F, 1.7F, 24, 21, 4, 3, 2, 0);
-                box(ps, vc, light, -2.2F, 4.4F, -2.35F - depth * 0.4F, 4.4F, 1.3F, 0.45F, 22, 26, 4, 1, 1, 0);
-                box(ps, vc, light, -2.0F, 6.0F, -2.3F, 4.0F, 1.2F, 0.4F, 22, 27, 4, 1, 1, 0);
-                box(ps, vc, light, -1.8F, 7.5F, -2.25F, 3.6F, 1.2F, 0.35F, 22, 28, 4, 1, 1, 0);
+                box(ps, body, light, -3.7F - chest, 0.5F + chestDrop, -3.5F - depth - chestOut, 3.4F + chest, 3.2F, 1.7F, 20, 21, 4, 3, 2, 0);
+                box(ps, body, light, 0.3F, 0.5F + chestDrop, -3.5F - depth - chestOut, 3.4F + chest, 3.2F, 1.7F, 24, 21, 4, 3, 2, 0);
+                box(ps, body, light, -2.2F, 4.4F, -2.35F - depth * 0.4F, 4.4F, 1.3F, 0.45F, 22, 26, 4, 1, 1, 0);
+                box(ps, body, light, -2.0F, 6.0F, -2.3F, 4.0F, 1.2F, 0.4F, 22, 27, 4, 1, 1, 0);
+                box(ps, body, light, -1.8F, 7.5F, -2.25F, 3.6F, 1.2F, 0.35F, 22, 28, 4, 1, 1, 0);
             }
-            box(ps, vc, light, -1.6F, -0.4F, -1.6F, 3.2F, 1.2F, 3.2F, 20, 16, 3, 1, 3, 0);
+            box(ps, body, light, -1.6F, -0.4F, -1.6F, 3.2F, 1.2F, 3.2F, 20, 16, 3, 1, 3, 0);
             float buttDrop = bounceButt * 0.55F;
             float buttOut = bounceButt * 0.4F;
             float buttW = female ? 4.2F : 3.6F;
-            box(ps, vc, light, -buttW, 8.2F + buttDrop, 2.0F + buttOut, buttW - 0.15F, 3.4F, 2.2F + (female ? 0.4F : 0.0F), 28, 26, 4, 3, 2, 0);
-            box(ps, vc, light, 0.15F, 8.2F + buttDrop, 2.0F + buttOut, buttW - 0.15F, 3.4F, 2.2F + (female ? 0.4F : 0.0F), 32, 26, 4, 3, 2, 0);
+            box(ps, body, light, -buttW, 8.2F + buttDrop, 2.0F + buttOut, buttW - 0.15F, 3.4F, 2.2F + (female ? 0.4F : 0.0F), 28, 26, 4, 3, 2, 0);
+            box(ps, body, light, 0.15F, 8.2F + buttDrop, 2.0F + buttOut, buttW - 0.15F, 3.4F, 2.2F + (female ? 0.4F : 0.0F), 32, 26, 4, 3, 2, 0);
             if (look.nude()) {
+                // A second texture ends the body buffer. Limbs have to start it again.
                 genitals(ps, buffers, light, player, female, bounceButt);
             }
         });
 
+        // Genitals switch buffers, which finishes the body consumer. Ask for it again before the limbs.
+        VertexConsumer vc = look.nude() ? buffers.getBuffer(RenderType.entityTranslucent(texture)) : body;
         limb(ps, model.rightArm, vc, light, true, arm, shoulder, upper, fore);
         limb(ps, model.leftArm, vc, light, false, arm, shoulder, upper, fore);
         leg(ps, model.rightLeg, vc, light, true, hip, thigh);
@@ -124,19 +128,20 @@ public final class BodyMesh {
                                 boolean female, boolean slim, float chest, float depth, float waist, float hips, float shoulder, float upper, float hip, float thigh, int arm) {
         ResourceLocation texture = player.getSkin().texture();
         VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(texture));
-        if (model.jacket.visible) {
+        // The player renderer hides these parts before this layer runs, so read the skin options.
+        if (player.isModelPartShown(PlayerModelPart.JACKET)) {
             part(ps, model.body, () -> box(ps, vc, light, -4.25F - chest, -0.25F, -2.25F - depth, 8.5F + chest * 2.0F, female ? 10.5F : 12.5F, 4.5F + depth, 16, 32, 8, 12, 4, 0));
         }
-        if (model.rightSleeve.visible) {
+        if (player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE)) {
             sleeve(ps, model.rightArm, vc, light, true, arm, shoulder, upper);
         }
-        if (model.leftSleeve.visible) {
+        if (player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE)) {
             sleeve(ps, model.leftArm, vc, light, false, arm, shoulder, upper);
         }
-        if (model.rightPants.visible) {
+        if (player.isModelPartShown(PlayerModelPart.RIGHT_PANTS_LEG)) {
             pants(ps, model.rightLeg, vc, light, true, hip, thigh);
         }
-        if (model.leftPants.visible) {
+        if (player.isModelPartShown(PlayerModelPart.LEFT_PANTS_LEG)) {
             pants(ps, model.leftLeg, vc, light, false, hip, thigh);
         }
     }

@@ -6,7 +6,7 @@ Mod de NeoForge 21.1 para Minecraft 1.21.1. Cambia el cuerpo del jugador a hombr
 
     ./gradlew build
 
-El jar sale en `build/libs/Cuerpos-1.1.0.jar`.
+El jar sale en `build/libs/Cuerpos-1.2.1.jar`. En la carpeta `mods` va solo ese jar. Si ya está `Cuerpos-1.1.0.jar` o `Cuerpos-1.2.0.jar`, quítalo antes. El zip de GitHub Actions hay que abrirlo: el archivo que se copia es el `.jar` de adentro.
 
 ## Uso
 
