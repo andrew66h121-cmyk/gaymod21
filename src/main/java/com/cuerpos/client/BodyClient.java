@@ -15,10 +15,16 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraft.client.resources.PlayerSkin;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import org.lwjgl.glfw.GLFW;
 
 public final class BodyClient {
@@ -34,7 +40,11 @@ public final class BodyClient {
     }
 
     public static void sync(BodyNet.Sync packet) {
-        LOOKS.put(packet.player(), new Look(packet.sex(), packet.nude(), packet.size()));
+        LOOKS.put(packet.player(), new Look(packet.sex(), packet.nude(), packet.size(), packet.level(), packet.flags()));
+    }
+
+    public static void gym(BodyNet.GymCheck packet) {
+        GymClient.check(packet);
     }
 
     public static Look look(AbstractClientPlayer player) {
@@ -51,8 +61,16 @@ public final class BodyClient {
         return mc.player != null && look(mc.player).nude();
     }
 
-    public record Look(int sex, boolean nude, int size) {
-        static final Look NONE = new Look(BodyState.UNSET, false, 0);
+    public record Look(int sex, boolean nude, int size, float level, int flags) {
+        static final Look NONE = new Look(BodyState.UNSET, false, 0, 0.0F, 0);
+
+        public boolean training() {
+            return (flags & BodyNet.TRAINING) != 0;
+        }
+
+        public boolean pump() {
+            return (flags & BodyNet.PUMP) != 0;
+        }
     }
 
     @EventBusSubscriber(modid = CuerposMod.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -63,6 +81,20 @@ public final class BodyClient {
         @SubscribeEvent
         static void keys(RegisterKeyMappingsEvent event) {
             event.register(OPEN);
+        }
+
+        @SubscribeEvent
+        static void layers(EntityRenderersEvent.AddLayers event) {
+            for (PlayerSkin.Model skin : event.getSkins()) {
+                if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
+                    renderer.addLayer(new BodyLayer(renderer));
+                }
+            }
+        }
+
+        @SubscribeEvent
+        static void hud(RegisterGuiLayersEvent event) {
+            event.registerAbove(VanillaGuiLayers.HOTBAR, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(CuerposMod.MODID, "gym"), GymClient::render);
         }
     }
 
@@ -80,6 +112,17 @@ public final class BodyClient {
                 }
             }
             Bounce.tick(mc);
+            GymClient.tick(mc);
+        }
+
+        @SubscribeEvent
+        static void key(InputEvent.Key event) {
+            GymClient.onKey(event);
+        }
+
+        @SubscribeEvent
+        static void move(MovementInputUpdateEvent event) {
+            GymClient.onMovement(event);
         }
 
         @SubscribeEvent
@@ -87,6 +130,7 @@ public final class BodyClient {
             LOOKS.clear();
             NudeSkin.clear();
             Bounce.clear();
+            GymClient.clear();
         }
 
         @SubscribeEvent
@@ -116,8 +160,6 @@ public final class BodyClient {
                 return;
             }
             PlayerModel<AbstractClientPlayer> model = renderer.getModel();
-            Look look = look(player);
-            BodyMesh.draw(event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), player, model, look, event.getPartialTick());
             model.body.visible = hidden[0];
             model.rightArm.visible = hidden[1];
             model.leftArm.visible = hidden[2];

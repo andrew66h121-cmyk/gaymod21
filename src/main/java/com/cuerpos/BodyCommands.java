@@ -19,6 +19,8 @@ public final class BodyCommands {
             .executes(ctx -> show(ctx.getSource().getPlayerOrException()))
             .then(Commands.argument("tamano", IntegerArgumentType.integer(BodyState.SIZE_MIN, BodyState.SIZE_MAX))
                 .executes(ctx -> set(ctx.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(ctx, "tamano")))));
+        event.getDispatcher().register(Commands.literal("gym")
+            .executes(ctx -> gym(ctx.getSource().getPlayerOrException())));
     }
 
     private static int show(ServerPlayer player) {
@@ -36,5 +38,15 @@ public final class BodyCommands {
         BodyEvents.sync(player);
         player.sendSystemMessage(Component.translatable("command.cuerpos.pene.set", size));
         return size;
+    }
+
+    private static int gym(ServerPlayer player) {
+        int stage = BodyState.stage(player);
+        player.sendSystemMessage(Component.translatable(
+            "command.cuerpos.gym",
+            Component.translatable("gym.cuerpos.stage." + stage),
+            String.format("%.1f", BodyState.level(player))
+        ));
+        return stage;
     }
 }
