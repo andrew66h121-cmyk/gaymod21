@@ -81,14 +81,16 @@ public final class BodyMesh {
     }
 
     private static void genitals(PoseStack ps, VertexConsumer vc, int light, AbstractClientPlayer player, boolean female, float bounce) {
+        BodyClient.Look look = BodyClient.look(player);
         float sway = bounce * 0.25F;
         if (female) {
             box(ps, vc, light, -1.1F, 10.4F + sway, -2.7F, 2.2F, 1.6F, 1.1F, 56, 20, 2, 2, 1, 0);
             box(ps, vc, light, -0.35F, 10.6F + sway, -3.0F, 0.7F, 1.2F, 0.4F, 56, 16, 1, 1, 1, 0);
         } else {
-            float scale = NudeSkin.penisScale(player);
-            float length = 2.3F + scale * 2.8F;
-            float thick = 1.15F + scale * 0.75F;
+            float scale = look.size() >= BodyState.SIZE_MIN ? (look.size() - 1) / 4.0F : NudeSkin.penisScale(player);
+            // Player is 32 pixels tall. Even size 5 stays under half a block.
+            float length = 1.8F + scale * 2.4F;
+            float thick = 1.0F + scale * 0.7F;
             float x = -thick / 2.0F;
             box(ps, vc, light, x, 10.3F + sway, -2.0F - length, thick, thick, length, 56, 20, 2, 3, 2, 0);
             box(ps, vc, light, x - 0.15F, 10.15F + sway, -2.35F - length, thick + 0.3F, thick + 0.3F, 0.7F, 56, 16, 2, 2, 1, 0);

@@ -34,7 +34,7 @@ public final class BodyClient {
     }
 
     public static void sync(BodyNet.Sync packet) {
-        LOOKS.put(packet.player(), new Look(packet.sex(), packet.nude()));
+        LOOKS.put(packet.player(), new Look(packet.sex(), packet.nude(), packet.size()));
     }
 
     public static Look look(AbstractClientPlayer player) {
@@ -51,8 +51,8 @@ public final class BodyClient {
         return mc.player != null && look(mc.player).nude();
     }
 
-    public record Look(int sex, boolean nude) {
-        static final Look NONE = new Look(BodyState.UNSET, false);
+    public record Look(int sex, boolean nude, int size) {
+        static final Look NONE = new Look(BodyState.UNSET, false, 0);
     }
 
     @EventBusSubscriber(modid = CuerposMod.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)

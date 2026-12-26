@@ -6,7 +6,7 @@ Mod de NeoForge 21.1 para Minecraft 1.21.1. Cambia el cuerpo del jugador a hombr
 
     ./gradlew build
 
-El jar sale en `build/libs/Cuerpos-1.0.0.jar`.
+El jar sale en `build/libs/Cuerpos-1.1.0.jar`.
 
 ## Uso
 
@@ -16,5 +16,6 @@ Al entrar al mundo se abre el menú de cuerpo. También se abre con **B**.
 - **Mujer**: busto, cintura más estrecha y cadera.
 - **Nude**: quita la ropa y deja el cuerpo desnudo, con pene o vagina.
 - El pene tiene un tamaño fijo para cada jugador. Su color sale del tono de la cara, un poco más oscuro.
+- `/pene 1` a `/pene 5` elige el tamaño. El 5 sigue siendo proporcional y no llega a medio bloque. `/pene` muestra el tamaño actual.
 
 El rebote sigue el paso, el salto y la caída: pectorales y glúteos en el hombre, senos y glúteos en la mujer.
