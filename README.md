@@ -14,6 +14,7 @@ Al entrar al mundo se abre el menú de cuerpo. También se abre con **B**.
 
 - **Hombre**: pecho, pectorales, cintura y brazos con músculo.
 - **Mujer**: busto, cintura más estrecha y cadera.
-- **Nude**: quita la ropa y deja el cuerpo desnudo.
+- **Nude**: quita la ropa y deja el cuerpo desnudo, con pene o vagina.
+- El pene tiene un tamaño fijo para cada jugador. Su color sale del tono de la cara, un poco más oscuro.
 
 El rebote sigue el paso, el salto y la caída: pectorales y glúteos en el hombre, senos y glúteos en la mujer.

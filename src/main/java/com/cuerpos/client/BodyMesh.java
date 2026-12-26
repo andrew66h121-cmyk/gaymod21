@@ -65,6 +65,9 @@ public final class BodyMesh {
             float buttW = female ? 4.2F : 3.6F;
             box(ps, vc, light, -buttW, 8.2F + buttDrop, 2.0F + buttOut, buttW - 0.15F, 3.4F, 2.2F + (female ? 0.4F : 0.0F), 28, 26, 4, 3, 2, 0);
             box(ps, vc, light, 0.15F, 8.2F + buttDrop, 2.0F + buttOut, buttW - 0.15F, 3.4F, 2.2F + (female ? 0.4F : 0.0F), 32, 26, 4, 3, 2, 0);
+            if (look.nude()) {
+                genitals(ps, vc, light, player, female, bounceButt);
+            }
         });
 
         limb(ps, model.rightArm, vc, light, true, arm, shoulder, upper, fore);
@@ -74,6 +77,23 @@ public final class BodyMesh {
 
         if (!look.nude()) {
             clothes(ps, buffers, light, player, model, female, slim, chest, depth, waist, hips, shoulder, upper, hip, thigh, arm);
+        }
+    }
+
+    private static void genitals(PoseStack ps, VertexConsumer vc, int light, AbstractClientPlayer player, boolean female, float bounce) {
+        float sway = bounce * 0.25F;
+        if (female) {
+            box(ps, vc, light, -1.1F, 10.4F + sway, -2.7F, 2.2F, 1.6F, 1.1F, 56, 20, 2, 2, 1, 0);
+            box(ps, vc, light, -0.35F, 10.6F + sway, -3.0F, 0.7F, 1.2F, 0.4F, 56, 16, 1, 1, 1, 0);
+        } else {
+            float scale = NudeSkin.penisScale(player);
+            float length = 2.3F + scale * 2.8F;
+            float thick = 1.15F + scale * 0.75F;
+            float x = -thick / 2.0F;
+            box(ps, vc, light, x, 10.3F + sway, -2.0F - length, thick, thick, length, 56, 20, 2, 3, 2, 0);
+            box(ps, vc, light, x - 0.15F, 10.15F + sway, -2.35F - length, thick + 0.3F, thick + 0.3F, 0.7F, 56, 16, 2, 2, 1, 0);
+            box(ps, vc, light, -1.5F, 11.3F + sway, -2.6F, 1.3F, 1.3F, 1.2F, 56, 22, 1, 1, 1, 0);
+            box(ps, vc, light, 0.2F, 11.3F + sway, -2.6F, 1.3F, 1.3F, 1.2F, 58, 22, 1, 1, 1, 0);
         }
     }
 

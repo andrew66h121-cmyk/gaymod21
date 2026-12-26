@@ -70,6 +70,20 @@ public final class NudeSkin {
             dot(px, 23, 30, shade(tone, 0.9F));
             dot(px, 24, 30, shade(tone, 0.9F));
         }
+        // Unused corner of a 64x64 skin. Genitals use the face tone, a bit darker.
+        int genital = shade(tone, 0.82F);
+        int tip = shade(tone, 0.72F);
+        for (int y = 16; y < 32; y++) {
+            for (int x = 56; x < 64; x++) {
+                px[y * 64 + x] = y < 20 ? tip : genital;
+            }
+        }
+    }
+
+    /** Stable for this player: 0 is smaller, 1 is larger. */
+    public static float penisScale(AbstractClientPlayer player) {
+        int hash = player.getUUID().hashCode();
+        return ((hash >>> 4) & 255) / 255.0F;
     }
 
     private static void strip(int[] px, int tone, int u, int v, int w, int h, int ou, int ov) {
